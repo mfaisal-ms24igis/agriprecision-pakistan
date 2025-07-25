@@ -1,4 +1,5 @@
-from django.contrib.gis.db import models
+from django.db import models  # Using regular Django models temporarily
+# from django.contrib.gis.db import models  # GeoDjango - will re-enable after GDAL setup
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.utils import timezone
@@ -11,7 +12,8 @@ class Polygon(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
-    geometry = models.PolygonField(srid=4326)  # WGS84 coordinate system
+    # geometry = models.PolygonField(srid=4326)  # WGS84 coordinate system - temporarily disabled
+    geometry_geojson = models.JSONField(help_text="GeoJSON representation of polygon")  # Temporary solution
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='polygons')
     area_hectares = models.FloatField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now)

@@ -11,7 +11,7 @@ import os
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 from django.conf import settings
-from django.contrib.gis.geos import Polygon as DjangoPolygon
+# from django.contrib.gis.geos import Polygon as DjangoPolygon  # Temporarily disabled
 
 # Add config directory to path
 config_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'config')

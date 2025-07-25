@@ -1,18 +1,18 @@
 from rest_framework import serializers
-from rest_framework_gis.serializers import GeoFeatureModelSerializer
+# from rest_framework_gis.serializers import GeoFeatureModelSerializer  # Temporarily disabled
 from .models import Polygon, PolygonAnalysisRequest
 
 
-class PolygonSerializer(GeoFeatureModelSerializer):
-    """Serializer for Polygon model with GeoJSON support"""
+class PolygonSerializer(serializers.ModelSerializer):
+    """Serializer for Polygon model with JSON geometry support (temporary)"""
     
     area_hectares = serializers.ReadOnlyField()
     
     class Meta:
         model = Polygon
-        geo_field = 'geometry'
+        # geo_field = 'geometry'  # Temporarily disabled
         fields = [
-            'id', 'name', 'description', 'geometry', 'area_hectares',
+            'id', 'name', 'description', 'geometry_geojson', 'area_hectares',
             'country', 'province', 'district', 'crop_type',
             'planting_date', 'harvest_date', 'is_active',
             'created_at', 'updated_at'
